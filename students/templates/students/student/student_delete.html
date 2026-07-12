@@ -1,0 +1,55 @@
+{% extends "students/base.html" %}
+
+{% block title %}Delete Student{% endblock %}
+
+{% block page_title %}Delete Student{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow border-0">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-trash3-fill"></i>
+                        Delete Student
+                    </h4>
+                </div>
+
+                <div class="card-body">
+                    <p class="mb-3">
+                        Are you sure you want to delete <strong>{{ student.name }}</strong>?
+                    </p>
+
+                    <div class="bg-light rounded-4 p-3 mb-4">
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <small class="text-muted d-block">Registration Number</small>
+                                <strong>{{ student.registration_number }}</strong>
+                            </div>
+                            <div class="col-sm-6">
+                                <small class="text-muted d-block">Department</small>
+                                <strong>{{ student.department }}</strong>
+                            </div>
+                            <div class="col-sm-6">
+                                <small class="text-muted d-block">Email</small>
+                                <strong>{{ student.email }}</strong>
+                            </div>
+                            <div class="col-sm-6">
+                                <small class="text-muted d-block">Age</small>
+                                <strong>{{ student.age }}</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form method="post" class="d-flex justify-content-end gap-2">
+                        {% csrf_token %}
+                        <a href="{% url 'student_list' %}" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-danger">Delete Student</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

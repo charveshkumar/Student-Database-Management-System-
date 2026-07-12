@@ -1,0 +1,53 @@
+{% extends 'students/base.html' %}
+
+{% block title %}
+Update Course
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<div class="card shadow">
+
+<div class="card-header bg-warning">
+
+<h3>
+
+Update Course
+
+</h3>
+
+</div>
+
+<div class="card-body">
+
+<form method="POST">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<button class="btn btn-warning">
+
+Update Course
+
+</button>
+
+<a href="{% url 'course_list' %}"
+
+class="btn btn-secondary">
+
+Cancel
+
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

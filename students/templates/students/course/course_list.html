@@ -1,0 +1,115 @@
+{% extends "students/base.html" %}
+
+{% block title %}Courses{% endblock %}
+
+{% block page_title %}Courses{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <h2 class="fw-bold mb-1">
+                <i class="bi bi-book-half text-primary"></i>
+                Courses Interface
+            </h2>
+            <p class="text-muted mb-0">
+                Search students by registration number, name, or enrolled course.
+            </p>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <form method="get" class="row g-3 align-items-end">
+                <div class="col-lg-4">
+                    <label for="course-filter" class="form-label fw-semibold">Course Type</label>
+                    <select
+                        id="course-filter"
+                        name="filter"
+                        class="form-select course-filter-select">
+                        {% for option in course_filter_options %}
+                        <option value="{{ option.value }}" {% if filter_option == option.value %}selected{% endif %}>
+                            {{ option.label }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-lg-6">
+                    <label for="course-search" class="form-label fw-semibold">Search Student</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input
+                            id="course-search"
+                            type="text"
+                            name="q"
+                            class="form-control"
+                            value="{{ search_query }}"
+                            placeholder="Enter reg no, student name, or course">
+                    </div>
+                </div>
+
+                <div class="col-lg-2 d-grid">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-funnel-fill"></i>
+                        Search
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow border-0">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Reg No</th>
+                            <th>Student Name</th>
+                            <th>All Courses Enrolled</th>
+                            <th class="text-center">Total Courses</th>
+                            <th class="text-center">Open</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in student_rows %}
+                        <tr>
+                            <td class="fw-semibold">{{ row.student.registration_number }}</td>
+                            <td>{{ row.student.name }}</td>
+                            <td>
+                                <div class="course-chip-list">
+                                    {% for course_name in row.courses %}
+                                    <span class="course-chip">{{ course_name }}</span>
+                                    {% endfor %}
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge rounded-pill text-bg-light">{{ row.course_count }}</span>
+                            </td>
+                            <td class="text-center">
+                                <a
+                                    href="{% url 'course_detail' row.student.id %}"
+                                    class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye-fill"></i>
+                                    View
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center py-5 text-muted">
+                                <i class="bi bi-search fs-3 d-block mb-3"></i>
+                                No students matched this course filter or search.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

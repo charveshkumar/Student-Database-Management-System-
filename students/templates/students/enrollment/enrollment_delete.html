@@ -1,0 +1,60 @@
+{% extends "students/base.html" %}
+
+{% block title %}Delete Enrollment{% endblock %}
+
+{% block page_title %}Delete Enrollment{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow border-0">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-trash3-fill"></i>
+                        Delete Course Enrollment
+                    </h4>
+                </div>
+
+                <div class="card-body">
+                    <p class="mb-3">
+                        You are about to remove <strong>{{ enrollment.course_name }}</strong> from
+                        <strong>{{ enrollment.student.name }}</strong>.
+                    </p>
+
+                    <div class="bg-light rounded-4 p-3 mb-4">
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <small class="text-muted d-block">Registration No</small>
+                                <strong>{{ enrollment.student.registration_number }}</strong>
+                            </div>
+                            <div class="col-sm-6">
+                                <small class="text-muted d-block">Enrolled On</small>
+                                <strong>{{ enrollment.enrollment_date }} at {{ enrollment.enrollment_time }}</strong>
+                            </div>
+                            <div class="col-sm-6">
+                                <small class="text-muted d-block">Internal /50</small>
+                                <strong>{{ enrollment.internal_marks }}</strong>
+                            </div>
+                            <div class="col-sm-6">
+                                <small class="text-muted d-block">External /50</small>
+                                <strong>{{ enrollment.external_marks }}</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form method="post" class="d-flex justify-content-end gap-2">
+                        {% csrf_token %}
+                        <a href="{% url 'course_detail' enrollment.student.id %}" class="btn btn-secondary">
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            Delete Enrollment
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

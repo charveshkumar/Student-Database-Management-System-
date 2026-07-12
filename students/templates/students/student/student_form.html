@@ -1,0 +1,157 @@
+{% extends 'students/base.html' %}
+
+{% block title %}
+{{ page_heading|default:"Add Student" }}
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+                <i class="bi bi-person-plus-fill text-primary"></i>
+                {{ page_heading|default:"Add Student" }}
+            </h2>
+
+            <p class="text-muted">
+                {{ page_description|default:"Enter the student's information below." }}
+            </p>
+
+        </div>
+
+        <a href="{% url 'student_list' %}" class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-left-circle"></i>
+
+            Back
+
+        </a>
+
+    </div>
+
+    <!-- Student Form Card -->
+
+    <div class="card shadow border-0 rounded-4">
+
+        <div class="card-body p-5">
+
+            <form method="POST">
+
+                {% csrf_token %}
+                {% if form.errors %}
+                <div class="alert alert-danger">
+                    <strong>Form Errors:</strong>
+                    {{ form.errors }}
+                </div>
+                {% endif %}
+                
+                <div class="row">
+
+                    <!-- Registration Number -->
+
+                    <div class="col-md-6 mb-4">
+
+                        <label class="form-label fw-semibold">
+
+                            Registration Number
+
+                        </label>
+
+                        {{ form.registration_number }}
+
+                    </div>
+
+                    <!-- Student Name -->
+
+                    <div class="col-md-6 mb-4">
+
+                        <label class="form-label fw-semibold">
+
+                            Student Name
+
+                        </label>
+
+                        {{ form.name }}
+
+                    </div>
+
+                    <!-- Email -->
+
+                    <div class="col-md-6 mb-4">
+
+                        <label class="form-label fw-semibold">
+
+                            Email Address
+
+                        </label>
+
+                        {{ form.email }}
+
+                    </div>
+
+                    <!-- Department -->
+
+                    <div class="col-md-6 mb-4">
+
+                        <label class="form-label fw-semibold">
+
+                            Department
+
+                        </label>
+
+                        {{ form.department }}
+
+                    </div>
+
+                    <!-- Age -->
+
+                    <div class="col-md-6 mb-4">
+
+                        <label class="form-label fw-semibold">
+
+                            Age
+
+                        </label>
+
+                        {{ form.age }}
+
+                    </div>
+
+                </div>
+
+                <hr class="my-4">
+
+                <div class="text-end">
+
+                    <a href="{% url 'student_list' %}"
+                       class="btn btn-secondary me-2">
+
+                        Cancel
+
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        <i class="bi bi-check-circle-fill"></i>
+
+                        {{ submit_label|default:"Save Student" }}
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

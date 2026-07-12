@@ -1,0 +1,71 @@
+{% extends "students/base.html" %}
+
+{% block title %}Settings{% endblock %}
+
+{% block page_title %}Settings{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <h2 class="fw-bold mb-1">
+                <i class="bi bi-gear-fill text-primary"></i>
+                Settings
+            </h2>
+            <p class="text-muted mb-0">
+                Switch between light and dark mode, and export student data.
+            </p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card shadow border-0 h-100">
+                <div class="card-body">
+                    <h4 class="fw-bold mb-3">Appearance Mode</h4>
+                    <p class="text-muted">
+                        Choose the dashboard look you want to use.
+                    </p>
+
+                    <div class="theme-switcher">
+                        <button
+                            type="button"
+                            class="theme-option active"
+                            data-theme-choice="light"
+                            aria-pressed="true">
+                            <i class="bi bi-brightness-high-fill"></i>
+                            Light Mode
+                        </button>
+
+                        <button
+                            type="button"
+                            class="theme-option"
+                            data-theme-choice="dark"
+                            aria-pressed="false">
+                            <i class="bi bi-moon-stars-fill"></i>
+                            Dark Mode
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card shadow border-0 h-100">
+                <div class="card-body">
+                    <h4 class="fw-bold mb-3">Export Student Data</h4>
+                    <p class="text-muted">
+                        Download all student details with enrolled courses, marks, and completed assignments.
+                    </p>
+
+                    <a href="{% url 'export_students_csv' %}" class="btn btn-success">
+                        <i class="bi bi-download"></i>
+                        Export Student Data
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

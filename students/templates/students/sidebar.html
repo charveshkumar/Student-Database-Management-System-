@@ -1,0 +1,147 @@
+<div class="sidebar" id="sidebar">
+
+    <!-- ================= Logo Section ================= -->
+
+    <div class="logo-section">
+
+        <button class="menu-btn" id="menu-toggle">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <div class="logo">
+            <i class="bi bi-mortarboard-fill"></i>
+
+            <div class="logo-text">
+                <h3>StudentDBMS</h3>
+                <small>Administration Portal</small>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= Navigation ================= -->
+
+    <ul class="nav-menu">
+
+        <!-- Dashboard -->
+
+        <li>
+
+            <a href="{% url 'dashboard' %}"
+               class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+
+                <i class="bi bi-speedometer2"></i>
+
+                <span>Dashboard</span>
+
+            </a>
+
+        </li>
+
+        <!-- Students -->
+
+        <li>
+
+            <a href="{% url 'student_list' %}"
+               class="{% if request.resolver_match.url_name == 'student_list' or request.resolver_match.url_name == 'student_create' or request.resolver_match.url_name == 'student_detail' or request.resolver_match.url_name == 'student_update' or request.resolver_match.url_name == 'student_delete' %}active{% endif %}">
+
+                <i class="bi bi-people-fill"></i>
+
+                <span>Students</span>
+
+            </a>
+
+        </li>
+
+        <!-- Enrollment -->
+
+        <li>
+
+            <a href="{% url 'enrollment_list' %}"
+               class="{% if request.resolver_match.url_name == 'enrollment_list' or request.resolver_match.url_name == 'enrollment_create' or request.resolver_match.url_name == 'enrollment_update' or request.resolver_match.url_name == 'enrollment_delete' %}active{% endif %}">
+
+                <i class="bi bi-person-check-fill"></i>
+
+                <span>Enrollment</span>
+
+            </a>
+
+        </li>
+        <!-- Courses -->
+
+        <li>
+
+            <a href="{% url 'course_list' %}"
+               class="{% if request.resolver_match.url_name == 'course_list' or request.resolver_match.url_name == 'course_detail' or request.resolver_match.url_name == 'enrollment_update' or request.resolver_match.url_name == 'enrollment_delete' %}active{% endif %}">
+
+                <i class="bi bi-book-fill"></i>
+
+                <span>Courses</span>
+
+            </a>
+
+        </li>
+
+        <!-- Assignments -->
+
+        <li>
+
+            <a href="{% url 'assignment_list' %}"
+               class="{% if request.resolver_match.url_name == 'assignment_list' %}active{% endif %}">
+
+                <i class="bi bi-card-checklist"></i>
+
+                <span>Assignments</span>
+
+            </a>
+
+        </li>
+
+        <!-- Reports -->
+
+        <li>
+
+            <a href="{% url 'report_list' %}"
+               class="{% if request.resolver_match.url_name == 'report_list' %}active{% endif %}">
+
+                <i class="bi bi-bar-chart-line-fill"></i>
+
+                <span>Reports</span>
+
+            </a>
+
+        </li>
+
+        <!-- Settings -->
+
+        <li>
+
+            <a href="{% url 'settings' %}"
+               class="{% if request.resolver_match.url_name == 'settings' %}active{% endif %}">
+
+                <i class="bi bi-gear-fill"></i>
+
+                <span>Settings</span>
+
+            </a>
+
+        </li>
+
+    </ul>
+
+    <!-- ================= Logout ================= -->
+
+    <div class="logout">
+
+        <a href="{% url 'logout' %}">
+
+            <i class="bi bi-box-arrow-right"></i>
+
+            <span>Logout</span>
+
+        </a>
+
+    </div>
+
+</div>

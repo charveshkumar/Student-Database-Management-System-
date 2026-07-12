@@ -1,0 +1,194 @@
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar{
+    width:270px;
+    height:100vh;
+    background:#0F172A;
+    position:fixed;
+    left:0;
+    top:0;
+    display:flex;
+    flex-direction:column;
+    transition:.35s ease;
+    overflow:hidden;
+    z-index:1000;
+}
+
+/* ==========================================
+   LOGO SECTION
+========================================== */
+
+.logo-section{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:20px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.menu-btn{
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:10px;
+    background:#2563EB;
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+    font-size:22px;
+    flex-shrink:0;
+}
+
+.menu-btn:hover{
+    background:#1D4ED8;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo i{
+    color:#60A5FA;
+    font-size:36px;
+}
+
+.logo-text h3{
+    color:white;
+    margin:0;
+    font-size:22px;
+    font-weight:700;
+}
+
+.logo-text small{
+    color:#94A3B8;
+    font-size:13px;
+}
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+.nav-menu{
+    list-style:none;
+    padding:20px 15px;
+    margin:0;
+    flex:1;
+}
+
+.nav-menu li{
+    margin-bottom:10px;
+}
+
+.nav-menu a{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    text-decoration:none;
+    color:#CBD5E1;
+    padding:14px 16px;
+    border-radius:12px;
+    transition:.3s;
+}
+
+.nav-menu a:hover{
+    background:#2563EB;
+    color:white;
+}
+
+.nav-menu a.active{
+    background:#2563EB;
+    color:white;
+}
+
+.nav-menu i{
+    font-size:22px;
+    min-width:30px;
+    text-align:center;
+}
+
+/* ==========================================
+   LOGOUT
+========================================== */
+
+.logout{
+    padding:20px 15px;
+    border-top:1px solid rgba(255,255,255,.08);
+}
+
+.logout a{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding:14px 16px;
+    border-radius:12px;
+    text-decoration:none;
+    background:#DC2626;
+    color:white;
+    transition:.3s;
+}
+
+.logout a:hover{
+    background:#B91C1C;
+}
+
+/* ==========================================
+   COLLAPSED SIDEBAR
+========================================== */
+
+.sidebar.close{
+    width:90px;
+}
+
+.sidebar.close .logo-text{
+    display:none;
+}
+
+.sidebar.close .nav-menu span{
+    display:none;
+}
+
+.sidebar.close .logout span{
+    display:none;
+}
+
+.sidebar.close .logo{
+    justify-content:center;
+}
+
+.sidebar.close .nav-menu a{
+    justify-content:center;
+}
+
+.sidebar.close .logout a{
+    justify-content:center;
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+.sidebar::-webkit-scrollbar{
+    width:6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb{
+    background:#334155;
+    border-radius:10px;
+}
+
+html[data-theme="dark"] .sidebar{
+    background:#020617;
+}
+
+html[data-theme="dark"] .nav-menu a{
+    color:#CBD5E1;
+}
+
+html[data-theme="dark"] .nav-menu a:hover,
+html[data-theme="dark"] .nav-menu a.active{
+    background:#1D4ED8;
+}

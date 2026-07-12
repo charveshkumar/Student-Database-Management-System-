@@ -1,0 +1,94 @@
+{% extends 'students/base.html' %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block page_title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- Welcome -->
+
+    <div class="welcome-section">
+
+        <h1>
+            Welcome Back, Administrator 👋
+        </h1>
+
+        <p>
+            Manage students, enrollments and courses efficiently.
+        </p>
+
+    </div>
+
+
+    <!-- Statistics -->
+
+    <div class="stats-row">
+
+        <!-- Student Card -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+
+                <i class="bi bi-people-fill"></i>
+
+            </div>
+
+            <div class="stat-content">
+
+                <h5>Total Students</h5>
+
+                <h2>{{ student_count }}</h2>
+
+            </div>
+
+        </div>
+
+        <!-- Course Card -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+
+                <i class="bi bi-book-fill"></i>
+
+            </div>
+
+            <div class="stat-content">
+
+                <h5>Total Courses</h5>
+
+                <h2>{{ course_count }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Add Student -->
+
+    <div class="add-student-section">
+
+        <a href="{% url 'student_create' %}"
+           class="btn btn-primary btn-lg">
+
+            <i class="bi bi-person-plus-fill"></i>
+
+            Add Student
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

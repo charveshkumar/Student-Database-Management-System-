@@ -1,0 +1,63 @@
+{% extends "students/base.html" %}
+
+{% block title %}Reports{% endblock %}
+
+{% block page_title %}Reports{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <h2 class="fw-bold mb-1">
+                <i class="bi bi-bar-chart-line-fill text-primary"></i>
+                Course Performance Report
+            </h2>
+            <p class="text-muted mb-0">
+                Overall pass percentage and marks distribution for each course.
+            </p>
+        </div>
+    </div>
+
+    <div class="card shadow border-0">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Course Name</th>
+                            <th class="text-center">No of Students</th>
+                            <th class="text-center">No of Students 90+</th>
+                            <th class="text-center">No of Students 80+</th>
+                            <th class="text-center">Pass %</th>
+                            <th class="text-center">Fail %</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for report in course_reports %}
+                        <tr>
+                            <td class="fw-semibold">{{ report.course }}</td>
+                            <td class="text-center">{{ report.total }}</td>
+                            <td class="text-center">{{ report.high90 }}</td>
+                            <td class="text-center">{{ report.high80 }}</td>
+                            <td class="text-center">
+                                <span class="status-badge pass">{{ report.pass_percent }}%</span>
+                            </td>
+                            <td class="text-center">
+                                <span class="status-badge fail">{{ report.fail_percent }}%</span>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-muted">
+                                <i class="bi bi-bar-chart fs-3 d-block mb-3"></i>
+                                No report data is available yet.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
